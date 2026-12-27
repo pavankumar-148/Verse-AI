@@ -1,0 +1,309 @@
+
+/* 1. Theme colours */
+
+:root {
+    --background: #0f1117;
+    --sidebar: #181b23;
+    --surface: #20232e;
+    --accent: #8b5cf6;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #303442;
+}
+
+/* 2. Reset default styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 3. Body styles */
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+button:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* 4. Application layout */
+
+.app {
+    display: flex;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* 5. Sidebar */
+
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--sidebar);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-right: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 22px;
+    color: var(--accent);
+}
+
+.new-chat {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.new-chat:hover {
+    background: var(--surface);
+}
+
+.history-title {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+.history-item {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* 6. Main chat area */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.topbar h3 {
+    font-size: 18px;
+}
+
+.version {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* 7. Welcome section */
+
+.welcome {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 0;
+}
+
+.ai-logo {
+    width: 72px;
+    height: 72px;
+    background: #262239;
+    color: var(--accent);
+    font-size: 40px;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 24px;
+}
+
+.welcome h1 {
+    font-size: clamp(26px, 4vw, 42px);
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+/* 8. Suggestion buttons */
+
+.suggestions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 520px;
+    margin-top: 32px;
+}
+
+.suggestion {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--sidebar);
+    color: var(--text);
+    text-align: left;
+}
+
+.suggestion:hover {
+    background: var(--surface);
+    border-color: var(--accent);
+}
+
+/* 9. Message input area */
+
+.composer {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.chat-box {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+}
+
+.chat-box:focus-within {
+    border-color: var(--accent);
+}
+
+textarea {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    color: var(--text);
+    border: none;
+    resize: vertical;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+textarea::placeholder {
+    color: var(--muted);
+}
+
+.send-btn {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 12px;
+    background: var(--accent);
+    color: white;
+    font-size: 24px;
+}
+
+.send-btn:hover {
+    background: #7c3aed;
+}
+
+/* 10. Footer */
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 14px;
+}
+
+/* 11. Mobile responsive design */
+
+@media (max-width: 768px) {
+
+    .app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 16px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .new-chat {
+        width: auto;
+        padding: 10px;
+    }
+
+    .history-title,
+    .history-item,
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main {
+        padding: 16px;
+    }
+
+    .suggestion {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    .chat-box {
+        padding: 12px;
+    }
+}
+
+/* 12. Small mobile screens */
+
+@media (max-width: 360px) {
+
+    .suggestions {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome p {
+        font-size: 14px;
+    }
+}

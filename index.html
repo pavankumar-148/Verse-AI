@@ -4,39 +4,109 @@
 
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
     <title>Verse AI</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>Verse AI</h1>
-        <p>Your Personal AI Assistant</p>
-    </header>
+    <div class="app">
 
-    <main>
-        <h2>How can I help you?</h2>
+        <!-- Sidebar -->  
+        <aside class="sidebar">
 
-        <p>Ask me anything about coding,
-           technology or learning.</p>
+            <h2 class="logo">✦ Verse AI</h2>
 
-        <label for="prompt">Your message</label>
+            <button class="new-chat">
+                + New Chat
+            </button>
 
-        <textarea
-            id="prompt"
-            placeholder="Ask Verse AI anything..."
-            rows="4"
-        ></textarea>
+            <p class="history-title">CHAT HISTORY</p>
 
-        <button type="button">Send</button>
-    </main>
+            <p class="history-item">
+                No conversations yet
+            </p>
 
-    <footer>
-        <p>Verse AI | Version 1.0</p>
-    </footer>
+            <div class="sidebar-footer">
+                Personal Workspace
+            </div>
+
+        </aside>
+
+        <!-- Main chat area -->
+        <main class="main">
+
+            <header class="topbar">
+                <h3>Verse AI 1.0</h3>
+                <span class="version">AI Assistant</span>
+            </header>
+
+            <!-- Welcome section -->
+            <section class="welcome">
+
+                <div class="ai-logo">✦</div>
+
+                <h1>How can I help you?</h1>
+
+                <p>Learn, create, code and explore.</p>
+
+                <div class="suggestions">
+
+                    <button class="suggestion">
+                        &lt;/&gt; Write code
+                    </button>
+
+                    <button class="suggestion">
+                        📖 Learn a skill
+                    </button>
+
+                    <button class="suggestion">
+                        ⚙ Solve IT issues
+                    </button>
+
+                    <button class="suggestion">
+                        💡 Generate ideas
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Message input -->
+            <section class="composer">
+
+                <div class="chat-box">
+
+                    <textarea
+                        id="prompt"
+                        aria-label="Your message"
+                        placeholder="Ask Verse AI anything..."
+                        rows="2"
+                    ></textarea>
+
+                    <button
+                        class="send-btn"
+                        type="button"
+                        aria-label="Send message">
+                        ↑
+                    </button>
+
+                </div>
+
+                <footer>
+                    Verse AI · Developed by Coder P
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
 
 </body>
 
