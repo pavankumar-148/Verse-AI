@@ -17,18 +17,17 @@
 
     <div class="app">
 
-        <!-- Sidebar -->  
         <aside class="sidebar">
 
             <h2 class="logo">✦ Verse AI</h2>
 
-            <button class="new-chat">
+            <button class="new-chat" id="new-chat">
                 + New Chat
             </button>
 
             <p class="history-title">CHAT HISTORY</p>
 
-            <p class="history-item">
+            <p class="history-item" id="history">
                 No conversations yet
             </p>
 
@@ -38,7 +37,6 @@
 
         </aside>
 
-        <!-- Main chat area -->
         <main class="main">
 
             <header class="topbar">
@@ -46,38 +44,48 @@
                 <span class="version">AI Assistant</span>
             </header>
 
-            <!-- Welcome section -->
-            <section class="welcome">
+            <div class="conversation" id="conversation">
 
-                <div class="ai-logo">✦</div>
+                <section class="welcome" id="welcome">
 
-                <h1>How can I help you?</h1>
+                    <div class="ai-logo">✦</div>
 
-                <p>Learn, create, code and explore.</p>
+                    <h1>How can I help you?</h1>
 
-                <div class="suggestions">
+                    <p>Learn, create, code and explore.</p>
 
-                    <button class="suggestion">
-                        &lt;/&gt; Write code
-                    </button>
+                    <div class="suggestions">
 
-                    <button class="suggestion">
-                        📖 Learn a skill
-                    </button>
+                        <button class="suggestion"
+                                data-prompt="Teach me coding">
+                            &lt;/&gt; Write code
+                        </button>
 
-                    <button class="suggestion">
-                        ⚙ Solve IT issues
-                    </button>
+                        <button class="suggestion"
+                                data-prompt="Help me learn a skill">
+                            📖 Learn a skill
+                        </button>
 
-                    <button class="suggestion">
-                        💡 Generate ideas
-                    </button>
+                        <button class="suggestion"
+                                data-prompt="Help me solve IT issues">
+                            ⚙ Solve IT issues
+                        </button>
 
-                </div>
+                        <button class="suggestion"
+                                data-prompt="Generate project ideas">
+                            💡 Generate ideas
+                        </button>
 
-            </section>
+                    </div>
 
-            <!-- Message input -->
+                </section>
+
+                <div id="messages"
+                     class="messages"
+                     aria-live="polite"></div>
+
+            </div>
+
             <section class="composer">
 
                 <div class="chat-box">
@@ -85,11 +93,12 @@
                     <textarea
                         id="prompt"
                         aria-label="Your message"
-                        placeholder="Ask Verse AI anything..."
+                        placeholder="Ask PavanX AI anything..."
                         rows="2"
                     ></textarea>
 
                     <button
+                        id="send-btn"
                         class="send-btn"
                         type="button"
                         aria-label="Send message">
@@ -99,7 +108,8 @@
                 </div>
 
                 <footer>
-                    Verse AI · Developed by Coder P
+                    Verse AI · Developed by Hacker P
+                    · Demo responses
                 </footer>
 
             </section>
@@ -107,6 +117,8 @@
         </main>
 
     </div>
+
+    <script src="script.js"></script>
 
 </body>
 
