@@ -439,3 +439,142 @@ footer {
     }
 }
 
+
+/* ==================================
+   DAY 4 - PERSISTENT CHAT HISTORY
+   ================================== */
+
+/* 1. Chat history container */
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+/* 2. Individual conversation */
+
+.chat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid transparent;
+    border-radius: 10px;
+}
+
+.chat-item:hover {
+    border-color: var(--border);
+}
+
+/* 3. Selected conversation */
+
+.chat-item.active {
+    background: #29243c;
+    border-color: var(--accent);
+}
+
+/* 4. Conversation title */
+
+.chat-title {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    text-align: left;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+}
+
+/* 5. Rename and delete controls */
+
+.chat-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.action-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 4px;
+}
+
+.action-btn:hover {
+    color: var(--text);
+}
+
+.delete-btn:hover {
+    color: #f87171;
+}
+
+/* 6. Copy response button */
+
+.copy-btn {
+    display: block;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.copy-btn:hover {
+    color: var(--text);
+    border-color: var(--accent);
+}
+
+/* 7. Storage notification */
+
+#storage-status {
+    margin-top: 4px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+/* 8. Mobile chat history */
+
+@media (max-width: 768px) {
+
+    .history-list {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+
+    .chat-item {
+        min-width: 150px;
+        max-width: 190px;
+        flex-shrink: 0;
+    }
+
+    .history-list > .history-item {
+        display: block;
+    }
+
+    .sidebar {
+        gap: 10px;
+        flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main {
+        flex: 1;
+        min-height: 0;
+    }
+}
