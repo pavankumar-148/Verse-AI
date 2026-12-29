@@ -1,15 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
-
     <title>Verse AI</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -25,16 +20,32 @@
                 + New Chat
             </button>
 
+            <input
+                type="search"
+                id="search-chat"
+                placeholder="Search conversations..."
+                aria-label="Search conversations"
+            >
+
             <p class="history-title">CHAT HISTORY</p>
 
-          <div class="history-list" id="history">
-    <p class="history-item">
-        No conversations yet
-    </p>
-</div>
+            <div id="history" class="history-list"></div>
 
             <div class="sidebar-footer">
-                Personal Workspace
+
+                <button id="theme-btn">Light mode</button>
+
+                <button id="export-btn">Export chats</button>
+
+                <button id="import-btn">Import chats</button>
+
+                <input type="file"
+                       id="import-file"
+                       accept=".json,application/json"
+                       hidden>
+
+                <p>Personal Workspace</p>
+
             </div>
 
         </aside>
@@ -42,8 +53,17 @@
         <main class="main">
 
             <header class="topbar">
+
+                <button id="menu-btn"
+                        aria-label="Toggle sidebar"
+                        aria-expanded="false">
+                    ☰
+                </button>
+
                 <h3>Verse AI 1.0</h3>
-                <span class="version">AI Assistant</span>
+
+                <span class="version">Demo AI</span>
+
             </header>
 
             <div class="conversation" id="conversation">
@@ -59,23 +79,23 @@
                     <div class="suggestions">
 
                         <button class="suggestion"
-                                data-prompt="Teach me coding">
-                            &lt;/&gt; Write code
+                                data-prompt="Show me JavaScript code">
+                            Write code
                         </button>
 
                         <button class="suggestion"
-                                data-prompt="Help me learn a skill">
-                            📖 Learn a skill
+                                data-prompt="Teach me Python">
+                            Learn Python
                         </button>
 
                         <button class="suggestion"
-                                data-prompt="Help me solve IT issues">
-                            ⚙ Solve IT issues
+                                data-prompt="Help me solve network issues">
+                            Solve IT issues
                         </button>
 
                         <button class="suggestion"
                                 data-prompt="Generate project ideas">
-                            💡 Generate ideas
+                            Generate ideas
                         </button>
 
                     </div>
@@ -94,28 +114,32 @@
 
                     <textarea
                         id="prompt"
+                        rows="1"
                         aria-label="Your message"
-                        placeholder="Ask PavanX AI anything..."
-                        rows="2"
+                        placeholder="Ask Verse AI anything..."
                     ></textarea>
 
-                    <button
-                        id="send-btn"
-                        class="send-btn"
-                        type="button"
-                        aria-label="Send message">
+                    <button id="send-btn"
+                            class="send-btn"
+                            aria-label="Send message">
                         ↑
+                    </button>
+
+                    <button id="stop-btn"
+                            class="stop-btn"
+                            hidden>
+                        ■ Stop
                     </button>
 
                 </div>
 
-               <footer>
-    PavanX AI · Developed by Pavan
-    · Demo responses
+                <footer>
 
-    <p id="storage-status"
-       role="status"></p>
-</footer>
+                    <p>Verse AI · Developed by P</p>
+
+                    <p id="storage-status" role="status"></p>
+
+                </footer>
 
             </section>
 
@@ -126,5 +150,4 @@
     <script src="script.js"></script>
 
 </body>
-
 </html>
